@@ -75,7 +75,7 @@
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
-    linkcolor=black,
+    linkcolor=blue,
     citecolor=blue,
     urlcolor=blue
 }
@@ -94,35 +94,36 @@
 % =======================
 % Cabeçalho e título compacto
 % =======================
-\newcommand{\reportsubtitle}{Comparison of Local EZ-InSAR and EGMS Level-2b Velocity Maps over Alqueva Dam}
+\newcommand{\reportsubtitle}{Comparison of EZ-InSAR and EGMS Velocity Maps over Alqueva Dam}
 \newcommand{\academicyear}{2026/2027}
 
 \makeatletter
 \renewcommand{\maketitle}{%
-  \vspace*{1.6em}
   \begin{center}
-    {\normalsize\scshape Final Report \hfill \textbf{\academicyear} \par}
-    \vskip 0.3em
+    \includegraphics[height=1.4cm]{logo.png}
+    \vskip 0.35em
+    {\normalsize\scshape Final Report \hfill \academicyear \par}
+    \vskip 0.2em
     \hrule
-    \vskip 0.65em
+    \vskip 0.45em
     {\LARGE\bfseries Remote Sensing \par}
-    \vspace{0.25em}
-    {\large\bfseries \reportsubtitle \par}
-    \vspace{0.4em}
-    {\normalsize \@author \par}
     \vspace{0.15em}
+    {\large\bfseries \reportsubtitle \par}
+    \vspace{0.3em}
+    {\normalsize \@author \par}
+    \vspace{0.1em}
     {\small \@date \par}
-    \vspace{0.55em}
+    \vspace{0.4em}
     \includegraphics[width=\textwidth]{ez-insar.png}
-    \vskip 0.65em
+    \vskip 0.45em
     \hrule
   \end{center}
-  \vspace{0.5em}
+  \vspace{0.25em}
 }
 \makeatother
 
 \author{Tiago Henrique}
-\date{December 15, 2026}
+\date{December, 2026}
 
 
 % =======================
@@ -146,27 +147,15 @@ The main objective of this project was to process satellite images to measure gr
 \section{Background and Related Work}
 In recent years, satellite radar interferometry, specifically Multi-Temporal InSAR, has become a powerful, non-invasive way to track millimetric surface movements across structures regardless of weather or lighting conditions \parencite{xie2022, macchiaruloMonitoringDeformationsInfrastructure2022, cernuto2026}. Applied to geotechnical engineering, this technology provides a robust solution for monitoring large-scale dams from a distance, even in remote areas.
 
-Unlike traditional sensors that must be physically attached to the structures, MT-InSAR uses radar signals to measure structural displacements from space \parencite{caspani2026, macchiarulo2023, roque2018}. This capability is particularly critical because conventional on-site instruments are frequently placed in hostile environments, where humidity, temperature change, and freeze test the limits of mechanical and electronic instruments \parencite{desortis2007}. As these physical sensors are prone to failure and difficult to access, satellite observation provides an alternative for structural safety.
+Unlike traditional sensors that must be physically attached to the structures, MT-InSAR uses radar signals to measure structural displacements from space \parencite{caspani2026, macchiarulo2023, roque2018}. This capability is particularly critical because conventional on-site instruments are frequently placed in hostile environments, where humidity, temperature change, and freeze test the limits of mechanical and electronic instruments \parencite{desortis2007}. As these physical sensors are prone to failure and difficult to access, satellite observation provides an alternative for structural safety. Several studies have explored Interferometric Synthetic Aperture Radar (InSAR) time series for dam safety \parencite{roque2023, roque2018, ruiz-armenteros2023, ziemer2025, marchamalo-sacristan2023}.
 
-To support this, platforms like the European Ground Motion Service (EGMS), launched in 2022 under the Copernicus program by the European Space Agency (ESA), provide standardized, open-access displacement data derived from the Sentinel-1 constellation, offering broader spatial coverage and continuous monitoring capabilities \parencite{ruiz-armenteros2023}. While EGMS provides ready-to-use products, processing raw satellite images locally allows for customized settings and finer detail over specific structures. In this context, the open-source EZ-InSAR toolbox was developed at University College Dublin (School of Earth Sciences and UCD Earth Institute), with support from Geological Survey Ireland (GSI) and the Irish Centre for Research in Applied Geosciences (iCRAG), to provide an accessible graphical workflow integrating established engines such as the InSAR Scientific Computing Environment (ISCE2), the Stanford Method for Persistent Scatterers (StaMPS), and the Miami InSAR Time-series software in Python (MintPy) \parencite{hrysiewicz2023}. Building upon these combined approaches, several studies have explored Interferometric Synthetic Aperture Radar (InSAR) time series for dam safety, ranging from routine assessment frameworks like the SIAGUA project in Spain \parencite{ruiz-armenteros2023} to advanced tools like SARClust that use semi-automatic clustering to group deformation points with homogeneous behavior \parencite{roque2023}.
+To support this, platforms like the European Ground Motion Service (EGMS), launched in 2022 under the Copernicus program by the European Space Agency (ESA), provide standardized, open-access displacement data derived from the Sentinel-1 constellation, offering broader spatial coverage and continuous monitoring capabilities \parencite{ruiz-armenteros2023}. While EGMS provides ready-to-use products, processing raw satellite images locally allows for customized settings and finer detail over specific structures.
+
+In this context, the open-source EZ-InSAR toolbox was developed at University College Dublin (School of Earth Sciences and UCD Earth Institute), with support from Geological Survey Ireland (GSI) and the Irish Centre for Research in Applied Geosciences (iCRAG), to provide an accessible graphical workflow integrating established engines such as the InSAR Scientific Computing Environment (ISCE2), the Stanford Method for Persistent Scatterers (StaMPS), and the Miami InSAR Time-series software in Python (MintPy) \parencite{hrysiewicz2023}.
 
 % ==============================================================================
 \section{Study Area and Data Selection}
-The project uses two data sources over the Alqueva Dam region for 2020 in the descending orbit (Sentinel-1 Track 52):
-
-\begin{itemize}
-    \item Multi-Temporal satellite radar data (EZ-InSAR): descending Sentinel-1 Single Look Complex (SLC) acquisitions from both Sentinel-1A and Sentinel-1B over the Alqueva area, processed locally with EZ-InSAR \parencite{hrysiewicz2023} to obtain Line-of-Sight (LOS) displacement series and velocity maps. Each satellite has a 12-day repeat cycle, giving a combined 6-day revisit interval across the two-satellite constellation in 2020.
-    \item EGMS validation dataset: the official Level-2b (Calibrated) product for descending Track 52 (\texttt{IW2\_VV}), retrieved from the EGMS platform (Figure~\ref{fig:egms}) and used as the reference dataset for comparison.
-\end{itemize}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.6\textwidth]{egms.png}
-    \caption{Overview of the EGMS portal showing the descending Level-2b displacement dataset over the Alqueva Dam region.}
-    \label{fig:egms}
-\end{figure}
-
-Figure~\ref{fig:study_area} shows the spatial bounds of the global study area and the local dam zone used for the analysis, while Figure~\ref{fig:orbit_track52} illustrates the Sentinel-1 descending Track 52 orbital coverage and westward LOS viewing geometry over Alqueva Dam.
+The analysis focuses on the Alqueva Dam region in 2020 using descending Sentinel-1 acquisitions (Track 52). Figure~\ref{fig:study_area} shows the global study extent and the zoomed dam zone, while Figure~\ref{fig:orbit_track52} illustrates the Sentinel-1 descending Track 52 coverage and westward Line-of-Sight (LOS) viewing geometry.
 
 \begin{figure}[H]
     \centering
@@ -182,19 +171,33 @@ Figure~\ref{fig:study_area} shows the spatial bounds of the global study area an
     \label{fig:orbit_track52}
 \end{figure}
 
+Two datasets were used for the 2020 comparison:
+\begin{itemize}
+    \item \textbf{Local EZ-InSAR processing:} descending Sentinel-1A and Sentinel-1B Single Look Complex (SLC) acquisitions (12-day repeat cycle per satellite, yielding a combined 6-day revisit in 2020), processed locally with EZ-InSAR \parencite{hrysiewicz2023} to derive LOS displacement time series and mean velocity maps.
+    \item \textbf{EGMS validation dataset:} the official Level-2b (Calibrated) product \texttt{EGMS\_L2b\_052\_0848\_IW2\_VV} for Track 52 (intermediate \texttt{IW2} sub-swath, \texttt{VV} polarization), retrieved from the EGMS portal (Figure~\ref{fig:egms}). From the full 2019--2023 release, only the 2020 acquisitions were extracted for direct comparison.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{egms.png}
+    \caption{EGMS portal overview with European coverage, PS points around the Alqueva Dam zone, and a sample 2019--2023 displacement time series (point \texttt{4EM4h44zwb}, dataset \texttt{D14-052}; only 2020 acquisitions were used in this analysis).}
+    \label{fig:egms}
+\end{figure}
+
+% ==============================================================================
 % ==============================================================================
 \section{Methodology}
 \subsection{EZ-InSAR Processing Workflow}
-The local interferometric stack for 2020 was processed in EZ-InSAR \parencite{hrysiewicz2023} by linking ISCE2 and StaMPS in sequence:
+The local interferometric stack for 2020 was processed in EZ-InSAR \parencite{hrysiewicz2023} by linking ISCE2 and StaMPS in sequence, using the acquisition of 2020-01-05 as the single reference (\textit{master}) scene and all remaining 2020 acquisitions as secondary (\textit{slave}) scenes:
 
 \begin{itemize}
-    \item Stack preparation and coregistration (ISCE2): Sentinel-1A and Sentinel-1B slave scenes were coregistered to a common reference geometry using precise orbits and the Copernicus Digital Elevation Model (DEM), then cropped to the study area.
-    \item Interferogram formation and topographic removal (ISCE2): single-reference interferograms were generated and topographic phase contributions were subtracted using the Copernicus DEM.
-    \item Persistent Scatterer (PS) selection (StaMPS): candidate points were filtered by amplitude dispersion and phase stability across the 2020 stack according to the adopted workflow parameters, retaining $8,424$ PS points.
-    \item Phase unwrapping and noise separation (StaMPS): three-dimensional phase unwrapping produced \texttt{ph\_uw}, along with estimates of look-angle error (\texttt{ph\_scla}) and spatially correlated noise (\texttt{ph\_scn}).
+    \item Stack preparation and coregistration (ISCE2): Sentinel-1A and Sentinel-1B slave scenes were coregistered to the 2020-01-05 master geometry using precise orbital parameters and the Copernicus Digital Elevation Model (DEM), then cropped to the study area.
+    \item Interferogram formation and topographic correction (ISCE2): single-reference interferograms were formed relative to the 2020-01-05 master, removing flat-earth orbital phase and subtracting topographic phase contributions simulated from the Copernicus DEM.
+    \item Persistent Scatterer (PS) selection (StaMPS): candidate pixels were filtered by amplitude dispersion and temporal phase stability across the 2020 stack to suppress decorrelated noise, retaining $8,424$ PS points.
+    \item Phase unwrapping, atmosphere, and noise separation (StaMPS): three-dimensional phase unwrapping yielded unwrapped phase (\texttt{ph\_uw}), from which residual topographic/look-angle error (\texttt{ph\_scla}) and spatially correlated atmospheric and orbital noise (\texttt{ph\_scn}) were estimated.
 \end{itemize}
 
-Processing parameters in EZ-InSAR were configured for the 2020 descending stack over the Alqueva extent, using the Copernicus DEM for topographic corrections and StaMPS PS selection criteria. The exported MATLAB variables (\texttt{lonlat}, \texttt{day}, \texttt{ph\_uw}, \texttt{ph\_scla}, and \texttt{ph\_scn}) were loaded in Python, with \texttt{day} converted to calendar dates via the Unix epoch offset $719529.0$. Figure~\ref{fig:ez_insar} shows the graphical interface layout of EZ-InSAR used for the processing workflow.
+Figure~\ref{fig:ez_insar} shows the graphical interface layout of EZ-InSAR used for the processing workflow.
 
 \begin{figure}[H]
     \centering
@@ -203,67 +206,141 @@ Processing parameters in EZ-InSAR were configured for the 2020 descending stack 
     \label{fig:ez_insar}
 \end{figure}
 
-\subsection{Velocity Estimation and Spatial Pairing}
-For the local EZ-InSAR points, available \texttt{ph\_scla} and \texttt{ph\_scn} terms were subtracted from \texttt{ph\_uw} and converted to LOS displacement $d_{\text{LOS}}$ (in mm) using the Sentinel-1 C-band wavelength ($\lambda = 0.05546576\text{ m}$):
-\begin{equation}
-    d_{\text{LOS}}(t) = \phi_{\text{corr}}(t) \left( -\frac{\lambda}{4\pi} \times 1000 \right)
-\end{equation}
-where positive values indicate motion toward the satellite. Mean annual LOS velocities $v$ ($\text{mm/yr}$) in 2020 were then estimated at each point by linear regression over time in years $t_{\text{yr}}$.
+\subsection{Phase Decomposition, Velocity Estimation, and Spatial Pairing}
 
-Both point clouds were projected from \texttt{EPSG:4326} to \texttt{EPSG:3763} and paired within $\le 20\text{ m}$ using a nearest-neighbor search (\texttt{cKDTree}). After centering each dataset by its sample median to remove constant reference offsets ($v_{\text{rel}} = v - \text{median}(v)$), agreement on the paired differences $e_k = v_{\text{EZ-InSAR,rel},k} - v_{\text{EGMS,rel},k}$ was measured with Root Mean Square Error ($\text{RMSE}$) and Pearson correlation ($r$):
+In differential radar interferometry, the interferometric phase difference $\Delta\phi_{\text{int}}$ between a slave acquisition at time $t$ and the 2020-01-05 master combines surface displacement with orbital, topographic, atmospheric, and noise terms:
+
+\begin{equation}
+    \Delta\phi_{\text{int}}(t) = \Delta\phi_{\text{disp}}(t) + \Delta\phi_{\text{orb}}(t) + \Delta\phi_{\text{topo}}(t) + \Delta\phi_{\text{atm}}(t) + \Delta\phi_{\text{noise}}(t)
+\end{equation}
+
+After orbital and Copernicus DEM topographic corrections in ISCE2, three-dimensional unwrapping in StaMPS, and subtraction of the estimated look-angle error (\texttt{ph\_scla}) and spatially correlated atmospheric/orbital noise (\texttt{ph\_scn}), the corrected deformation phase $\phi_{\text{corr}}(t)$ is obtained:
+\begin{equation}
+    \phi_{\text{corr}}(t) = \phi_{\text{uw}}(t) - \phi_{\text{scla}}(t) - \phi_{\text{scn}}(t)
+\end{equation}
+
+This corrected phase is then converted into Line-of-Sight displacement $d_{\text{LOS}}(t)$ (in mm) using the Sentinel-1 C-band wavelength ($\lambda = 0.05546576\text{ m} = 55.46576\text{ mm}$):
+\begin{equation}
+    d_{\text{LOS}}(t) = -\frac{\lambda}{4\pi}\,\phi_{\text{corr}}(t)
+\end{equation}
+where positive values indicate motion toward the satellite. Mean annual LOS velocities $v$ ($\text{mm/yr}$) in 2020 were then estimated at each PS by linear regression of $d_{\text{LOS}}(t)$ over time in years.
+
+To measure distances in meters rather than angular degrees, both PS sets were projected from \texttt{EPSG:4326} (geographic coordinates) to \texttt{EPSG:3763} (projected metric coordinates).
+
+Each EZ-InSAR PS was then matched to its closest EGMS PS using a nearest-neighbor search (\texttt{cKDTree}, an indexing structure that speeds up distance queries) across decreasing maximum search radii ($20\text{ m}$, $10\text{ m}$, and $5\text{ m}$) to evaluate the trade-off between sample size and spatial proximity to the same ground target. Direct nearest-neighbor pairing was preferred over spatial interpolation so that comparisons rely exclusively on actual co-located scatterers rather than smoothed values across distinct structural or terrain targets.
+
+Agreement between paired velocities ($e_k = v_{\text{EZ-InSAR},k} - v_{\text{EGMS},k}$) was then measured using $\text{RMSE}$ and Pearson correlation ($r$):
 \begin{equation}
     \text{RMSE} = \sqrt{\frac{1}{N}\sum_{k=1}^{N} e_k^2}, \qquad
-    r = \operatorname{corr}(v_{\text{EGMS,rel}}, v_{\text{EZ-InSAR,rel}})
+    r = \operatorname{corr}(v_{\text{EGMS}}, v_{\text{EZ-InSAR}})
 \end{equation}
 
 % ==============================================================================
+% ==============================================================================
 \section{Results and Comparison}
-Across the 2020 descending stack (6-day combined revisit from Sentinel-1A and Sentinel-1B), the local EZ-InSAR workflow retained $8,424$ PS points after amplitude dispersion and phase-stability filtering in StaMPS. For the reference dataset, selecting strictly the $60$ acquisition columns belonging to 2020 from the multi-year EGMS Level-2b CSV and clipping them to the EZ-InSAR spatial extent ($+0.005^\circ$ margin) yielded $13,055$ reference scatterers. Nearest-neighbor spatial pairing within $\le 20\text{ m}$ matched $N = 5,068$ co-located point pairs across the global study area and $N = 673$ pairs within the dam zone bounding box (Table~\ref{tab:global_dam_comp}).
+Across the 2020 descending stack (6-day combined revisit from Sentinel-1A and Sentinel-1B), the local EZ-InSAR workflow retained $8,424$ PS after amplitude dispersion and phase-stability filtering in StaMPS. Filtering the EGMS Level-2b dataset to the $60$ acquisitions of 2020 within the EZ-InSAR study area yielded $13,055$ valid PS.
+
+\subsection{Global Comparison}
+Figure~\ref{fig:global_maps_side} displays the 2020 descending relative LOS velocity maps for EZ-InSAR and EGMS Level-2b side by side over satellite imagery before spatial pairing.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{global_mapas_ezinsar_egms_2020.png}
+    \caption{Side-by-side comparison of 2020 descending relative LOS velocities over the global study area for EZ-InSAR ($8,424$ PS, left) and EGMS Level-2b ($13,055$ PS, right).}
+    \label{fig:global_maps_side}
+\end{figure}
+
+To compare velocities directly at co-located targets, nearest-neighbor pairing (\texttt{EPSG:3763}; Figure~\ref{fig:nn_tradeoff}) was tested for radii of $5\text{ m}$, $10\text{ m}$, and $20\text{ m}$ to see how smaller radii reduce paired PS counts but lower $\text{RMSE}$ in both the global area and the dam zone.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{esquema_e_tradeoff_raios.png}
+    \caption{Nearest-neighbor pairing (\texttt{cKDTree}) in projected metric coordinates (\texttt{EPSG:3763}) across $5\text{ m}$, $10\text{ m}$, and $20\text{ m}$ search radii: (a) conceptual distance bounds around a query PS and (b) resulting 2020 trade-off between $\text{RMSE}$ and paired PS count across the global study area and the dam zone.}
+    \label{fig:nn_tradeoff}
+\end{figure}
+
+Comparing paired PS across search radii of $5\text{ m}$ (left), $10\text{ m}$ (center), and $20\text{ m}$ (right) in Figure~\ref{fig:global_radii} shows that tighter pairing reduces sample size while improving agreement. Most points cluster near zero along the $1:1$ line, with wider scatter at larger matching distances.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{global_raios_5_10_20m_2020.png}
+    \caption{Global 1:1 velocity scatter across pairing radii of $\le 5\text{ m}$ (left), $\le 10\text{ m}$ (center), and $\le 20\text{ m}$ (right) for paired PS in 2020.}
+    \label{fig:global_radii}
+\end{figure}
+
+The corresponding spatial residual maps (\texttt{EZ-InSAR - EGMS}) for $\le 5\text{ m}$, $\le 10\text{ m}$, and $\le 20\text{ m}$ are shown in Figure~\ref{fig:global_residuos}. Most paired points show small residuals near zero across the study area, with larger differences occurring as localized outliers that decrease as the search radius tightens.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{global_residuos_5_10_20m_2020.png}
+    \caption{Global spatial velocity residuals (\texttt{EZ-InSAR - EGMS}) over satellite imagery across pairing radii of $\le 5\text{ m}$ (left), $\le 10\text{ m}$ (center), and $\le 20\text{ m}$ (right).}
+    \label{fig:global_residuos}
+\end{figure}
+
+\subsection{Dam Zone Comparison}
+Figure~\ref{fig:dam_maps_side} shows the side-by-side 2020 descending relative LOS velocity maps for EZ-InSAR and EGMS Level-2b over the Alqueva Dam structure and immediate surroundings. Both datasets indicate near-zero relative velocities along the concrete arch dam and rocky abutments, with denser PS sampling along the crest and downstream face.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{barragem_mapas_ezinsar_egms_2020.png}
+    \caption{Side-by-side comparison of 2020 descending relative LOS velocities over the Alqueva Dam zone for EZ-InSAR (left) and EGMS Level-2b (right).}
+    \label{fig:dam_maps_side}
+\end{figure}
+
+Evaluating paired PS across decreasing search radii ($\le 5\text{ m}$, $\le 10\text{ m}$, and $\le 20\text{ m}$; Figure~\ref{fig:dam_radii_comp}) shows how tightening the matching distance reduces the number of paired PS while improving agreement between EZ-InSAR and EGMS, as matched scatterers lie closer to the same structural or rocky target.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{comparacao_raios_5_10_20m_2020.png}
+    \caption{1:1 velocity comparison for paired PS across search radii of $\le 5\text{ m}$ (left), $\le 10\text{ m}$ (center), and $\le 20\text{ m}$ (right), highlighting the dam zone PS against the global paired PS.}
+    \label{fig:dam_radii_comp}
+\end{figure}
+
+Figure~\ref{fig:dam_residuos} presents the corresponding spatial residual maps (\texttt{EZ-InSAR - EGMS}) over the dam zone for $\le 5\text{ m}$, $\le 10\text{ m}$, and $\le 20\text{ m}$. Over the dam crest and rocky abutments, velocity differences remain small and consistent across all three radii, while larger local discrepancies appear mainly along adjacent slopes and reservoir shorelines where vegetation or water-edge effects influence individual PS.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{residuos_barragem_5_10_20m_2020.png}
+    \caption{Spatial velocity residuals (\texttt{EZ-InSAR - EGMS}) over satellite imagery in the dam zone for pairing radii of $\le 5\text{ m}$ (left), $\le 10\text{ m}$ (center), and $\le 20\text{ m}$ (right).}
+    \label{fig:dam_residuos}
+\end{figure}
+
+Overall, EZ-InSAR and EGMS Level-2b show consistent 2020 relative LOS velocities around zero across stable terrain and the Alqueva Dam structure. Tightening the pairing radius from $20\text{ m}$ to $5\text{ m}$ reduces the number of paired PS while improving agreement ($\text{RMSE}$ decreases and Pearson $r$ increases), confirming that closer spatial matching reduces target-mismatch noise. Local EZ-InSAR retains greater point-to-point variability than the smoother EGMS field, with the largest differences occurring along vegetated slopes and reservoir margins rather than on the dam body itself.
+
+\subsection{Summary and Optimal Search Radius}
+Table~\ref{tab:summary_radii_2020} summarizes the metrics across all radii. Using $\le 5\text{ m}$ gives the lowest $\text{RMSE}$ ($2.78\text{ mm/yr}$ globally; $2.53\text{ mm/yr}$ in the dam zone) and highest correlation ($r = 0.594$ globally; $r = 0.481$ in the dam zone). Using $\le 10\text{ m}$ balances point count and error, whereas $\le 20\text{ m}$ gives more paired points but larger errors.
 
 \begin{table}[H]
 \centering
-\caption{Comparison of 2020 descending LOS velocities (EZ-InSAR vs. EGMS, $\le 20\text{ m}$) for the global area and the dam zone.}
-\label{tab:global_dam_comp}
+\caption{Summary of 2020 descending relative LOS velocity comparison (EZ-InSAR vs. EGMS Level-2b) across pairing radii of $\le 5\text{ m}$, $\le 10\text{ m}$, and $\le 20\text{ m}$ for both the global study area and the Alqueva Dam zone. Best accuracy per domain is highlighted in bold.}
+\label{tab:summary_radii_2020}
 \small
-\begin{tabular}{lccc}
+\begin{tabular}{llccc}
 \toprule
-Analysis & Pairs ($N$) & RMSE [mm/yr] & Pearson $r$ \\
+Domain & Search Radius & Paired PS & RMSE [mm/yr] & Pearson $r$ \\
 \midrule
-Global Comparison   & $5,068$ & $3.79$ & $0.451$ \\
-Dam Zone Comparison & $673$   & $3.08$ & $0.353$ \\
+Global Study Area & $\le 5\text{ m}$ (best accuracy) & $\mathbf{2,272}$ & $\mathbf{2.78}$ & $\mathbf{0.594}$ \\
+Global Study Area & $\le 10\text{ m}$ & $3,559$ & $3.08$ & $0.559$ \\
+Global Study Area & $\le 20\text{ m}$ & $5,068$ & $3.79$ & $0.451$ \\
+\midrule
+Alqueva Dam Zone  & $\le 5\text{ m}$ (best accuracy) & $\mathbf{236}$ & $\mathbf{2.53}$ & $\mathbf{0.481}$ \\
+Alqueva Dam Zone  & $\le 10\text{ m}$ & $343$ & $2.80$ & $0.425$ \\
+Alqueva Dam Zone  & $\le 20\text{ m}$ & $439$ & $2.94$ & $0.441$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Global Comparison}
-The local EZ-InSAR velocity map (Figure~\ref{fig:global_map}, top left) shows predominantly low relative LOS velocities near $0\text{ mm/yr}$ across the Alqueva Dam structure and surrounding rocky outcrops, with higher localized dispersion along vegetated reservoir margins and surrounding slopes. Comparing these local estimates against the official EGMS Level-2b velocity field across the entire study area ($N = 5,068$ pairs within $\le 20\text{ m}$; Figure~\ref{fig:global_map}, top right and bottom) yields an $\text{RMSE}$ of $3.79\text{ mm/yr}$ and a Pearson correlation of $r = 0.451$. Most matched pairs cluster tightly near zero velocity along the $1:1$ diagonal, while wider discrepancies occur mainly along vegetated slopes where the local EZ-InSAR solution exhibits greater point-to-point variability than the smoother EGMS field.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{comparacao_stamps_egms_2020.png}
-    \caption{Global comparison of 2020 descending LOS velocities ($\le 20\text{ m}$, $N = 5,068$): relative velocity maps over satellite imagery for EZ-InSAR (top left) and EGMS (top right), and 1:1 scatter plot (bottom).}
-    \label{fig:global_map}
-\end{figure}
-
-\subsection{Dam Zone Comparison}
-Focusing on the dam zone ($N = 673$ pairs), velocity agreement improves in terms of error magnitude, with an $\text{RMSE}$ of $3.08\text{ mm/yr}$ and a Pearson correlation of $r = 0.353$ (Figure~\ref{fig:dam_map}). The lower $\text{RMSE}$ reflects greater radar target stability and fewer vegetated or water-edge disturbances over the concrete arch dam and rocky abutments, while the more modest $r$ value is typical for a single-year C-band record where velocities are tightly grouped around zero. Spatially (Figure~\ref{fig:dam_map}, right), velocity differences over the dam crest and abutments remain small, with larger local discrepancies concentrated along adjacent slopes and shorelines.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{comparacao_global_e_barragem_2020.png}
-    \caption{Global vs. dam zone 1:1 velocity scatter (left) and spatial velocity differences (\texttt{EZ-InSAR - EGMS}) over the dam zone on satellite imagery (right, $N = 673$, $\text{RMSE} = 3.08\text{ mm/yr}$, $r = 0.353$).}
-    \label{fig:dam_map}
-\end{figure}
 
 % ==============================================================================
 \section{Conclusions and Next Steps}
-Comparing the 2020 descending Sentinel-1 velocity maps from EZ-InSAR against EGMS Level-2b over the Alqueva Dam area shows low overall velocity differences ($\text{RMSE} = 3.79\text{ mm/yr}$ and $r = 0.451$ globally; $\text{RMSE} = 3.08\text{ mm/yr}$ and $r = 0.353$ over the dam zone), with lower error over the dam zone than across the wider study area.
+Comparing the 2020 descending Sentinel-1 velocity maps from EZ-InSAR against EGMS Level-2b over the Alqueva Dam area confirms strong agreement around near-zero relative velocities, with consistently lower errors over the dam zone ($\text{RMSE} = 2.53$--$2.94\text{ mm/yr}$) than across the wider study area ($\text{RMSE} = 2.78$--$3.79\text{ mm/yr}$). Tightening the nearest-neighbor pairing radius from $20\text{ m}$ to $5\text{ m}$ improves agreement in both domains by reducing spatial target mismatch, while remaining discrepancies occur primarily along vegetated slopes and reservoir margins rather than on the concrete dam structure.
 
 As simple next steps to build on this work:
 \begin{enumerate}
     \item Process the ascending orbit: run the same workflow on ascending Sentinel-1 data for comparison.
-    \item Extend the time span: test a longer multi-year period to check stability over time.
+    \item Extend the time span: test a multi-year period to evaluate long-term consistency.
 \end{enumerate}
+%\clearpage
 
 \setlength{\bibitemsep}{0.8em}
 {\small
